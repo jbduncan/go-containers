@@ -931,6 +931,14 @@ func (tt tester) testMutableGraphRemovingExistingEdge(t *testing.T) {
 	)
 }
 
+func (tt tester) testSingleEdge(t *testing.T, g Graph[int], source, target int) {
+	t.Helper()
+
+	testSuccessors(t, g, source, target)
+	testPredecessors(t, g, target, source)
+	tt.testEdges(t, g, graph.EndpointPairOf(source, target))
+}
+
 func (tt tester) testMutableGraphRemovingAbsentEdgeWithExistingSource(
 	t *testing.T,
 ) {
@@ -954,13 +962,12 @@ func (tt tester) testMutableGraphRemovingAbsentEdgeWithExistingSource(
 				}
 			})
 
-			t.Run("leaves the existing nodes alone", func(t *testing.T) {
+			t.Run("leaves the graph unchanged", func(t *testing.T) {
 				t.Parallel()
 
 				g, _ := setup()
 
-				testSuccessors(t, g, node1, node2)
-				testPredecessors(t, g, node2, node1)
+				tt.testSingleEdge(t, g, node1, node2)
 			})
 		},
 	)
@@ -989,13 +996,12 @@ func (tt tester) testMutableGraphRemovingAbsentEdgeWithExistingTarget(
 				}
 			})
 
-			t.Run("leaves the existing nodes alone", func(t *testing.T) {
+			t.Run("leaves the graph unchanged", func(t *testing.T) {
 				t.Parallel()
 
 				g, _ := setup()
 
-				testSuccessors(t, g, node1, node2)
-				testPredecessors(t, g, node2, node1)
+				tt.testSingleEdge(t, g, node1, node2)
 			})
 		},
 	)
@@ -1025,12 +1031,13 @@ func (tt tester) testMutableGraphRemovingAbsentEdgeWithTwoExistingNodes(
 				}
 			})
 
-			t.Run("leaves the existing nodes alone", func(t *testing.T) {
+			t.Run("leaves the graph unchanged", func(t *testing.T) {
 				t.Parallel()
 
 				g, _ := setup()
 
 				testNodes(t, g, node1, node2)
+				tt.testEdges(t, g)
 			})
 		},
 	)
