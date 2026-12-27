@@ -224,8 +224,11 @@ func (g *Graph[N]) RemoveNode(node N) bool {
 }
 
 func (g *Graph[N]) RemoveEdge(source N, target N) bool {
+	if !g.connections.RemoveEdge(source, target) {
+		return false
+	}
 	g.numEdges--
-	return g.connections.RemoveEdge(source, target)
+	return true
 }
 
 type connections[N comparable] interface {
